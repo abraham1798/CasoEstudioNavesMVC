@@ -1,0 +1,5 @@
+/app/config/config.local.php
+/.vscode/
+*.log
+Thumbs.db
+.DS_Store

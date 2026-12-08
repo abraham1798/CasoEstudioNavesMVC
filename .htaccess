@@ -1,0 +1,3 @@
+# En Apache, solo index.php y los archivos de public necesitan acceso web.
+RewriteEngine On
+RewriteRule ^(app|sql|\.git)(/|$) - [F,L,NC]

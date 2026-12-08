@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . "/config.php";
+$configLocal = __DIR__ . "/config.local.php";
+require_once (is_file($configLocal) ? $configLocal : __DIR__ . "/config.php");
 
 class Database
 {
