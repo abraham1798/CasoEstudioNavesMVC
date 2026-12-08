@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 Administración de naves espaciales
 Universidad Fidélitas · SC-502 Ambiente Web Cliente/Servidor · Caso de estudio 2
 
@@ -12,4 +11,4 @@ Ejecución local
 5. Ingresar con el usuario admin y la clave de prueba Galaxia2026.
 =======
 # CasoEstudioNavesMVC
->>>>>>> origin/main
+
