@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 Administración de naves espaciales
 Universidad Fidélitas · SC-502 Ambiente Web Cliente/Servidor · Caso de estudio 2
 
@@ -9,3 +10,6 @@ Ejecución local
 4. Desde la carpeta que contiene index.php, iniciar el servidor de PHP en PowerShell.
    & "C:\xampp\php\php.exe" -S 127.0.0.1:8080 -t .
 5. Ingresar con el usuario admin y la clave de prueba Galaxia2026.
+=======
+# CasoEstudioNavesMVC
+>>>>>>> origin/main
