@@ -12,56 +12,44 @@ class LoginController
 
     public function index(): void
     {
+        if (isset($_SESSION["usuario"])) {
+            header("Location: index.php?c=dashboard&a=index");
+            exit;
+        }
         $error = isset($_GET["error"]);
-        $this->render("login", [
-            "titulo" => "Ingreso al sistema",
-            "error" => $error
-        ]);
+        $titulo = "Ingreso al sistema";
+        ob_start();
+        require dirname(__DIR__) . "/views/login.php";
+        $contenido = ob_get_clean();
+        require dirname(__DIR__) . "/views/layout.php";
     }
 
     public function autenticar(): void
     {
-        if (($_SERVER["REQUEST_METHOD"] ?? "") !== "POST") {
-            header("Location: index.php?c=login&a=index");
-            exit;
+        $usuario = $_POST["usuario"] ?? "";
+        $clave = $_POST["clave"] ?? "";
+        $fila = null;
+        if (is_string($usuario) && is_string($clave) && trim($usuario) !== "" && $clave !== "") {
+            $fila = $this->modelo->autenticar(trim($usuario), $clave);
         }
-
-        $usuario = trim((string)($_POST["usuario"] ?? ""));
-        $clave = (string)($_POST["clave"] ?? "");
-
-        try {
-            $fila = $this->modelo->autenticar($usuario, $clave);
-        } catch (Throwable $e) {
-            $this->render("login", [
-                "titulo" => "Ingreso al sistema",
-                "error" => true,
-                "detalle" => "No fue posible conectar con la base de datos. Importe sql/01_base_profesor.sql."
-            ]);
-            return;
-        }
-
         if ($fila === null) {
-            header("Location: index.php?c=login&a=index&error=1");
+            header("Location: index.php?c=login&a=index&error=1", true, 303);
             exit;
         }
 
-        // Sin sesiones: el caso indica que el estudiante las implementara.
-        header("Location: index.php?c=dashboard&a=index");
+        session_regenerate_id(true);
+        $_SESSION["usuario"] = $fila;
+        $_SESSION["token"] = bin2hex(random_bytes(16));
+        header("Location: index.php?c=dashboard&a=index", true, 303);
         exit;
     }
 
     public function salir(): void
     {
-        header("Location: index.php?c=login&a=index");
+        $_SESSION = [];
+        session_destroy();
+        setcookie(session_name(), "", time() - 3600, session_get_cookie_params()["path"]);
+        header("Location: index.php?c=login&a=index", true, 303);
         exit;
-    }
-
-    private function render(string $vista, array $datos = []): void
-    {
-        extract($datos);
-        ob_start();
-        require dirname(__DIR__) . "/views/" . $vista . ".php";
-        $contenido = ob_get_clean();
-        require dirname(__DIR__) . "/views/layout.php";
     }
 }

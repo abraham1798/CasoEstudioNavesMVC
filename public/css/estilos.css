@@ -101,3 +101,46 @@ button {
 @media (max-width: 700px) {
   .cuatro-ideas { grid-template-columns: 1fr; }
 }
+
+/* Consulta y asignación sobre el layout del profesor. */
+.barra nav { align-items: center; }
+.barra nav button {
+  color: #fff;
+  margin: 0;
+  border: 1px solid rgba(255,255,255,.25);
+  background: transparent;
+  border-radius: 999px;
+  padding: 0.22rem 0.7rem;
+  font-size: 0.9rem;
+}
+.barra a:hover, .barra nav button:hover { background: #21486b; }
+.panel h1 { margin: 0 0 0.8rem; font-size: clamp(1.55rem, 4vw, 2rem); }
+.panel h2 + p { margin-bottom: 0; }
+input, select { border: 1px solid #959daa; border-radius: 5px; background: #fff; color: var(--ink); }
+:focus-visible { outline: 3px solid #2971ab; outline-offset: 2px; }
+button, .boton { padding: 0.48rem 0.85rem; }
+button:disabled { opacity: .55; cursor: default; }
+.acciones { display: flex; align-items: center; flex-wrap: wrap; gap: 0.85rem; margin: 1.1rem 0; }
+.acciones button { margin: 0; }
+a { color: var(--navy); }
+.boton { display: inline-block; background: var(--navy); color: #fff; border-radius: 8px; text-decoration: none; }
+.secundario { background: #e9eff4; color: var(--navy); }
+.filtros { display: grid; grid-template-columns: 1.25fr 1fr auto; align-items: end; gap: 0.85rem; }
+.mensaje { color: #344454; }
+.tabla-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { padding: .65rem .55rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { background: var(--navy); color: #fff; }
+tbody tr:nth-child(even) { background: #f4f7fa; }
+.solo-lectura { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.mision-caja { max-width: 620px; margin-left: auto; margin-right: auto; }
+.campo-error { display: block; color: #911b22; }
+[aria-invalid="true"] { border-color: #911b22; }
+.fecha { display: grid; gap: .15rem; margin: 1rem 0; padding: .65rem .85rem; background: #f3f6f9; }
+.mensaje:empty { margin: 0; }
+
+@media (max-width: 700px) {
+  .filtros { grid-template-columns: 1fr; gap: .3rem; }
+  .filtros button { justify-self: start; margin-top: .6rem; }
+  .barra { align-items: flex-start; }
+}

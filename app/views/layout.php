@@ -3,21 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?php echo htmlspecialchars($titulo ?? "Federacion Galactica", ENT_QUOTES, "UTF-8"); ?></title>
+    <title><?= htmlspecialchars($titulo, ENT_QUOTES, "UTF-8") ?> · Federación Galáctica</title>
     <link rel="stylesheet" href="public/css/estilos.css">
 </head>
 <body>
     <header class="barra">
-        <div>SC-502 · Caso de Estudio #2 · <strong>Administracion de Naves</strong></div>
-        <nav>
-            <a href="index.php?c=login&amp;a=index">Ingreso</a>
-            <a href="index.php?c=dashboard&amp;a=index">Dashboard</a>
-            <!-- Estudiante: agregar Consulta de naves y Asignacion de mision -->
-            <a href="index.php?c=login&amp;a=salir">Cerrar sesion</a>
-        </nav>
+        <div>Federación Galáctica · <strong>Administración de naves</strong></div>
+        <?php if (isset($_SESSION["usuario"])): ?>
+            <nav aria-label="Menú principal">
+                <a href="index.php?c=dashboard&amp;a=index">Centro de mando</a>
+                <a href="index.php?c=naves&amp;a=index">Consulta de naves</a>
+                <a href="index.php?c=naves&amp;a=mision">Asignación de misión</a>
+                <form method="post" action="index.php?c=login&amp;a=salir">
+                    <input type="hidden" name="token" value="<?= htmlspecialchars($_SESSION["token"], ENT_QUOTES, "UTF-8") ?>">
+                    <button type="submit">Cerrar sesión</button>
+                </form>
+            </nav>
+        <?php endif; ?>
     </header>
     <main class="contenedor">
-        <?php echo $contenido; ?>
+        <?= $contenido ?>
     </main>
 </body>
 </html>

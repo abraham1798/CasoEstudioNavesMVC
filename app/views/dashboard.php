@@ -1,19 +1,13 @@
 <section class="panel">
     <h1>Centro de mando</h1>
-    <p class="ok">Bienvenido al sistema de administracion de naves espaciales de la Federacion Galactica.</p>
-    <p>El acceso inicial esta listo. Los modulos de consulta y asignacion de mision deben ser desarrollados por el estudiante, manteniendo MVC y usando Fetch API.</p>
+    <p>Bienvenido, <strong><?= htmlspecialchars($_SESSION["usuario"]["NOMBRECOMPLETO"], ENT_QUOTES, "UTF-8") ?></strong>.</p>
+    <div class="acciones">
+        <a class="boton" href="index.php?c=naves&amp;a=index">Consultar naves</a>
+        <a class="boton secundario" href="index.php?c=naves&amp;a=mision">Asignar una misión</a>
+    </div>
     <div class="cuatro-ideas">
-        <article>
-            <h2>Disponible</h2>
-            <p>Naves listas para mision.</p>
-        </article>
-        <article>
-            <h2>En mision</h2>
-            <p>Naves con piloto y destino.</p>
-        </article>
-        <article>
-            <h2>Mantenimiento</h2>
-            <p>Naves fuera de servicio.</p>
-        </article>
+        <article><h2>Disponible</h2><p>La nave puede recibir una misión.</p></article>
+        <article><h2>En misión</h2><p>Hay un piloto y un destino asignados.</p></article>
+        <article><h2>Mantenimiento</h2><p>La nave está fuera de servicio.</p></article>
     </div>
 </section>
