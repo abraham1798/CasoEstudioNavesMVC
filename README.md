@@ -29,15 +29,15 @@ El sistema permite iniciar sesión, consultar la flota de la Federación Galáct
 
 Si ya clonaste un repositorio que contiene el proyecto, `git remote -v` mostrará su dirección y podés pasar al apartado 3.
 
-1. Iniciá sesión en GitHub y creá un repositorio llamado **CasoEstudioNavesMVC**. Para una entrega individual podés elegir **Private**. Dejá vacías las opciones de README, licencia y .gitignore porque esos archivos se administran desde tu carpeta. Copiá la URL HTTPS de tu nuevo repositorio. [Crear repositorio](https://github.com/new)
-2. En la terminal de VS Code, configurá el nombre y correo que querés mostrar en tus próximos commits. El siguiente ejemplo configura únicamente este proyecto. Sustituí `TU_CORREO_DE_GITHUB` por tu correo de GitHub o tu dirección privada noreply.
+1. Iniciá sesión en GitHub y creá un repositorio llamado **CasoEstudioNavesMVC**. Para una entrega individual podés elegir **Private**. Dejá vacías las opciones de README, licencia y .gitignore para que el primer envío use el historial de tu carpeta. Copiá la URL HTTPS de tu nuevo repositorio. [Crear repositorio](https://github.com/new)
+2. En la terminal de VS Code, revisá el resultado de `git status`. Si indica que la carpeta todavía no es un repositorio, ejecutá `git init -b main` para crearlo. Cuando ya veás la rama `main`, configurá el nombre y correo para tus próximos commits en este proyecto. Sustituí `TU_CORREO_DE_GITHUB` por tu correo de GitHub o tu dirección privada noreply.
 
    ```powershell
    git config user.name "Abraham Chinchilla Aguilar"
    git config user.email "TU_CORREO_DE_GITHUB"
    ```
 
-   **Si estás aprendiendo desde una carpeta de código sin historial**, `git status` indicará que la carpeta todavía no es un repositorio. En ese caso, ejecutá primero `git init -b main`, configurá tu nombre y correo con los dos comandos anteriores, y después ejecutá `git add .` y `git commit -m "Agregar el proyecto de naves"`. La copia que ya muestra el historial puede pasar directamente al siguiente paso.
+   Si acabás de crear el repositorio con `git init`, guardá tu primera versión con `git add .` y `git commit -m "Agregar el proyecto de naves"`. Si ya ves el historial del proyecto, seguí con el paso 3.
 
 3. Conectá tu carpeta al repositorio vacío y subí la rama. Sustituí `TU_USUARIO` por tu usuario real o pegá la URL HTTPS que copiaste. Si Git abre una ventana del navegador, identificáte con la cuenta propietaria.
 
@@ -105,6 +105,6 @@ Comprobá en tu equipo el ingreso, la importación y una asignación completa. V
 
 - ¿Qué parte atiende el controlador y cuál resuelve el modelo al filtrar por estado?
 - ¿Dónde se conserva el usuario entre peticiones y qué pasa al cerrar sesión?
-- ¿Cómo pasa la respuesta JSON de MySQL, a través de PHP, a una fila de la tabla?
+- ¿En qué momento convierte PHP las filas de MySQL en JSON y cómo las muestra JavaScript en la tabla?
 - ¿Por qué el formulario valida en el navegador y PHP vuelve a validar al recibir el POST?
 - ¿Qué evita que dos pestañas asignen la misma nave y por qué la fecha la genera la base?
