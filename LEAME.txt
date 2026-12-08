@@ -1,0 +1,48 @@
+SC-502 Ambiente Web Cliente/Servidor
+Caso de Estudio #2 - Administracion de Naves Espaciales
+Proyecto base entregado por el profesor: CasoEstudioNavesMVC
+
+Que incluye esta base
+- Estructura MVC
+- LoginController, LoginModel
+- DashboardController
+- Vistas login.php y dashboard.php
+- Database.php
+- Layout con menu inicial
+- Login conectado a MySQL (tabla Usuarios)
+- SIN manejo de sesiones (el estudiante lo implementa)
+- SIN modulo de naves (el estudiante lo desarrolla)
+
+Credenciales de prueba
+Usuario: admin
+Clave: Galaxia2026
+
+Como ejecutar
+1. En XAMPP inicie Apache y MySQL.
+2. Importe sql/01_base_profesor.sql en phpMyAdmin
+   (crea la base CasoEstudioNaves y la tabla Usuarios).
+3. Si su MySQL no usa root sin clave, edite app/config/config.php
+4. Copie la carpeta a C:\xampp\htdocs\CasoEstudioNavesMVC
+   o ejecute en esta carpeta: php -S localhost:8080
+5. Abra http://localhost/CasoEstudioNavesMVC/
+   o http://localhost:8080/
+
+Lo que el estudiante debe terminar (ver el PDF del caso)
+1. Crear la tabla NavesSistema y los tres INSERT del enunciado.
+2. Crear NavesController y NavesModel.
+3. Crear minimo dos vistas nuevas (consulta de naves y asignacion de mision).
+4. Agregar esas opciones al menu del layout.
+5. Consulta: listar naves, disponibles primero, filtrar por estado y
+   buscar por nombre con Fetch API, sin recargar.
+6. Asignacion de mision: dropdown solo disponibles, piloto, destino,
+   fecha del sistema, estado "En mision", Fetch + JSON, luego ir a consulta.
+7. JavaScript externo con fetch, async/await, addEventListener,
+   validaciones en tiempo real, DOM dinamico y confirmaciones.
+8. Implementar sesiones para proteger el dashboard y los nuevos modulos.
+9. La rubrica tambien asigna puntos a procedimientos almacenados.
+
+Reglas del caso
+- No modificar la estructura base entregada.
+- No usar librerias externas (ni jQuery ni Bootstrap CDN).
+- Mantener MVC.
+- JavaScript en archivos externos (carpeta public/js).
